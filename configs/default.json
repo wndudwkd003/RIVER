@@ -1,0 +1,33 @@
+{
+  "manifests": {
+    "train": "data/manifests/train.jsonl",
+    "val": "data/manifests/val.jsonl",
+    "test": "data/manifests/test.jsonl",
+    "verite": "data/manifests/verite.jsonl",
+    "fivepils": "data/manifests/fivepils.jsonl"
+  },
+  "output": "outputs",
+  "cache": "cache",
+  "clip": {
+    "weights_cache": ".cache/open_clip",
+    "extract_batch_size": 64,
+    "text_batch_size": 64,
+    "architecture": {
+      "aitr_dim": 768, "aitr_ffn_dim": 2048, "aitr_heads": [1, 2, 4, 8], "aitr_dropout": 0.1,
+      "relation_dim": 256, "queries": 2, "attention_heads": 8, "pair_topk": 2, "aux_dropout": 0.2
+    },
+    "baseline": {"epochs": 50, "patience": 10, "batch_size": 512, "learning_rate": 0.0001, "weight_decay": 0.01, "selection": "accuracy", "schedule": "cosine", "warmup_ratio": 0.05},
+    "query": {"epochs": 50, "patience": 10, "batch_size": 512, "learning_rate": 0.0001, "weight_decay": 0.01, "selection": "accuracy", "schedule": "cosine", "warmup_ratio": 0.05}
+  },
+  "qwen": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct", "batch_size": 16, "eval_batch_size": 16,
+    "gradient_accumulation": 2, "cache_batch_size": 4, "max_length": 4096, "max_pixels": 1048576
+  },
+  "heads": {
+    "dimension": 256,
+    "evidence": {"epochs": 20, "patience": 3, "batch_size": 64, "learning_rate": 0.0001, "weight_decay": 0.0001, "selection": "macro_f1"},
+    "residual": {"epochs": 30, "patience": 5, "batch_size": 512, "learning_rate": 0.0001, "weight_decay": 0.0001, "selection": "macro_f1"}
+  },
+  "gate": {"epochs": 50, "patience": 10, "batch_size": 512, "learning_rate": 0.0001, "weight_decay": 0.01, "selection": "macro_f1", "schedule": "cosine", "warmup_ratio": 0.05},
+  "reuse": {}
+}

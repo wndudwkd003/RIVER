@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "river-ooc"
+version = "0.1.0"
+description = "Predicate Relation Query Ranking and Predicate Evidence/Rich Pair VLM Fusion"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.7,<3", "torchvision>=0.22", "numpy>=1.26", "Pillow>=10", "tqdm>=4.66",
+  "open_clip_torch==2.24.0", "scikit-learn>=1.4", "scipy>=1.11",
+  "transformers @ git+https://github.com/huggingface/transformers.git@96869d7dbf7e56ffd6b7775ee709a184f09b3f0d",
+  "peft==0.21.2", "accelerate==1.14.0", "sentencepiece>=0.2", "protobuf>=5"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+analysis = ["matplotlib>=3.8"]
+
+[project.scripts]
+river = "river.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["river*"]
+
+[tool.setuptools.data-files]
+"share/river/docs" = ["docs/METHOD.md", "docs/DATASETS.md", "docs/PREDICATES.md", "docs/STATISTICS.md", "docs/THIRD_PARTY_NOTICES.md"]
+"share/river/licenses" = ["third_party/Apache-2.0-AITR.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

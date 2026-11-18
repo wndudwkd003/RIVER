@@ -1,0 +1,9 @@
+{
+  "42": {
+    "aitr": "/path/to/seed_42/aitr/best.pt",
+    "query": "/path/to/seed_42/query_ranking/best.pt",
+    "qwen_adapter": "/path/to/seed_42/three_epoch_qwen/best_adapter",
+    "evidence": "/path/to/seed_42/evidence_head/attention/best.pt",
+    "residual": "/path/to/seed_42/rich_residual/full/best.pt"
+  }
+}
